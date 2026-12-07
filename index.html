@@ -58,7 +58,7 @@ body{background:#f1f2f5;padding-bottom:90px}
 <div id="finished" class="hidden"><div class="section">✅ Finished</div><div id="finMatches"></div></div>
 <div class="bottom"><div><b>🏠</b>Home</div><div><b>🏏</b>Matches</div><div><b>🎥</b>Videos</div><div><b>☰</b>Menu</div></div>
 <script>
-const API_KEY = "PASTE_YAHAN_API_KEY";
+const API_KEY = const API_KEY == "47d5cd95-c1ad-4a16-9b25-8446a85dfdad";
 function showAnim(t){document.getElementById('show').innerText=t}
 function showTab(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');['live','upcoming','finished'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
 let locals = JSON.parse(localStorage.getItem('mll_local')||'[]');
