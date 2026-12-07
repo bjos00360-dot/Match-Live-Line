@@ -3,86 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MATCH LIVE LINE</title>
+<title>Dayalu Cricket Live</title>
+<meta name="theme-color" content="#d32f2f">
+<link rel="manifest" href="manifest.json">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f2f5;padding-bottom:90px}
-.header{background:#0b2a4a;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-.header h1{font-size:22px;color:#facc15}
-#show{background:#0f172a;color:#fff;margin:12px 16px;padding:20px;border-radius:12px;font-size:30px;font-weight:900;text-align:center}
-.anim-btns{display:flex;gap:8px;padding:0 16px}
-.anim-btns button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold;color:#fff}
-.tabs{display:flex;gap:8px;padding:12px 16px;background:#fff;position:sticky;top:60px;z-index:9}
-.tab{padding:8px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;font-weight:bold}
-.tab.active{background:#0b2a4a;color:#fff}
-.section{padding:12px 16px;font-weight:bold}
-.card{background:#fff;border-radius:12px;padding:14px;margin:0 16px 12px}
-.row{display:flex;justify-content:space-between;margin:8px 0}
-.team{font-weight:bold}.score{font-weight:bold}
-.form{background:#fff;margin:0 16px;padding:14px;border-radius:12px}
-.form input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
-.btn{width:100%;padding:11px;background:#0b2a4a;color:#fff;border:0;border-radius:8px;font-weight:bold;margin-top:6px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd}
-.bottom div{text-align:center;font-size:12px}.bottom b{font-size:18px;display:block}
-.hidden{display:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f0f0f0}
+.top{background:#d32f2f;color:#fff;padding:14px 14px 10px;position:sticky;top:0;z-index:10}
+.top b{font-size:22px}
+.top span{font-size:12px;opacity:.9}
+.top input{width:100%;margin-top:10px;padding:10px 14px;border:none;border-radius:20px;outline:none}
+.tabs{display:flex;background:#fff;position:sticky;top:82px;z-index:9;box-shadow:0 2px 5px #0001;overflow-x:auto}
+.tabs div{flex:1;white-space:nowrap;text-align:center;padding:13px 12px;font-weight:700;font-size:13px;color:#666;cursor:pointer}
+.tabs div.active{color:#d32f2f;border-bottom:3px solid #d32f2f}
+.sec{padding:10px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px #0002}
+.row1{display:flex;justify-content:space-between;font-size:12px;color:#777}
+.live{background:#d32f2f;color:#fff;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.5}}
+.team{display:flex;justify-content:space-between;align-items:center;margin:11px 0}
+.team-left{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.score{font-size:16px;font-weight:800;text-align:right}
+.result{color:#d32f2f;font-size:13px;font-weight:700}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns span{flex:1;text-align:center;background:#f5f5f5;padding:8px;border-radius:20px;font-size:12px;font-weight:700}
+.install{background:#111;color:#fff;text-align:center;padding:12px;margin:10px;border-radius:10px;font-weight:700;cursor:pointer}
+table{width:100%;background:#fff;border-radius:12px;overflow:hidden;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 6px;text-align:center;border-bottom:1px solid #eee}
+th{background:#d32f2f;color:#fff}
+td:first-child{text-align:left;padding-left:10px;font-weight:700}
 </style>
 </head>
 <body>
-<div class="header"><h1>MATCH LIVE LINE</h1><p>Live Cricket Scores • Dayal Bagh + India • ASLI API</p></div>
-<div id="show">🏏 LIVE</div>
-<div class="anim-btns">
-<button style="background:#3b82f6" onclick="showAnim('FOUR! 💙')">FOUR</button>
-<button style="background:#22c55e" onclick="showAnim('SIXXXX! 💥')">SIX</button>
-<button style="background:#ef4444" onclick="showAnim('OUT! 🔴')">WICKET</button>
-</div>
-<div class="tabs">
-<button class="tab active" onclick="showTab('live',this)">Live</button>
-<button class="tab" onclick="showTab('upcoming',this)">Upcoming</button>
-<button class="tab" onclick="showTab('finished',this)">Finished</button>
-</div>
-<div id="live">
-<div class="section">🔴 Live Matches - ASLI SCORE</div>
-<div id="apiMatches"><div class="card">Loading live score... API Key daalo bhai</div></div>
-<div class="section">🏏 Local - Dayal Bagh</div>
-<div id="localList"></div>
-<div class="form"><b>Apna Mohalle ka Match Daalo</b>
-<input id="t1" placeholder="Team 1 - Dayal Bagh Kings">
-<input id="s1" placeholder="Score 1 - 150/5">
-<input id="t2" placeholder="Team 2 - Dayal Bagh Tigers">
-<input id="s2" placeholder="Score 2 - 145/8">
-<button class="btn" onclick="addLocal()">+ Local Match Add Karo</button>
-<button class="btn" style="background:#16a34a" onclick="loadAPI()">🔄 Refresh Live Score</button>
-</div>
-</div>
-<div id="upcoming" class="hidden"><div class="section">📅 Upcoming - API se aayega</div><div id="upMatches"></div></div>
-<div id="finished" class="hidden"><div class="section">✅ Finished</div><div id="finMatches"></div></div>
-<div class="bottom"><div><b>🏠</b>Home</div><div><b>🏏</b>Matches</div><div><b>🎥</b>Videos</div><div><b>☰</b>Menu</div></div>
+<div class="top"><b>DAYALU 🏏 CRICKET</b><span>Live Scores • Crex Style • Fast Update</span><input id="search" placeholder="🔍 Search team..." oninput="render()"></div>
+<div class="tabs"><div id="t-live" class="active" onclick="show('live')">LIVE</div><div id="t-up" onclick="show('up')">UPCOMING</div><div id="t-res" onclick="show('res')">RESULTS</div><div id="t-pt" onclick="show('pt')">POINTS TABLE</div></div>
+<div class="install" onclick="installApp()">📲 APP INSTALL KARO - Yahan Dabao</div>
+<div class="sec" id="list"><p style="text-align:center;padding:30px">Loading live matches...</p></div>
 <script>
-const API_KEY = "47d5cd95-c1ad-4a16-9b25-8446a85dfdad";
-function showAnim(t){document.getElementById('show').innerText=t}
-function showTab(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');['live','upcoming','finished'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
-let locals = JSON.parse(localStorage.getItem('mll_local')||'[]');
-if(locals.length==0){locals=[{t1:'Dayal Bagh Kings',s1:'150/5',t2:'Dayal Bagh Tigers',s2:'145/8'}]}
-function renderLocal(){document.getElementById('localList').innerHTML=locals.map((m,i)=>`<div class="card"><div class="row"><span class="team">${m.t1}</span><span class="score">${m.s1}</span></div><div class="row"><span class="team">${m.t2}</span><span class="score">${m.s2}</span></div><button onclick="delLocal(${i})" style="padding:6px 10px">Delete</button></div>`).join('')}
-function addLocal(){let t1=document.getElementById('t1').value,s1=document.getElementById('s1').value,t2=document.getElementById('t2').value,s2=document.getElementById('s2').value;if(!t1||!t2){alert('Dono team daalo');return}locals.unshift({t1,s1:s1||'0/0',t2,s2:s2||'0/0'});localStorage.setItem('mll_local',JSON.stringify(locals));renderLocal()}
-function delLocal(i){locals.splice(i,1);localStorage.setItem('mll_local',JSON.stringify(locals));renderLocal()}
-renderLocal();
-async function loadAPI(){
-if(API_KEY=="PASTE_YAHAN_API_KEY"){document.getElementById('apiMatches').innerHTML='<div class="card">Bhai pehle upar API_KEY me apni CricAPI key daalo, fir Refresh dabao</div>';return}
-try{
-let res=await fetch(`https://api.cricapi.com/v1/cricScore?apikey=${API_KEY}`);
-let data=await res.json();
-let live=data.data.filter(m=>m.ms=='live');
-let up=data.data.filter(m=>m.ms=='fixture');
-let fin=data.data.filter(m=>m.ms=='result');
-function card(m){return `<div class="card"><small>${m.ms} • ${m.matchType} • ${m.venue||''}</small><div class="row"><span class="team">${m.t1}</span><span class="score">${m.t1s||''}</span></div><div class="row"><span class="team">${m.t2}</span><span class="score">${m.t2s||''}</span></div><p style="color:#e63946;font-size:13px">${m.status}</p></div>`}
-document.getElementById('apiMatches').innerHTML=live.length?live.map(card).join(''):'<div class="card">Abhi koi live match nahi hai</div>';
-document.getElementById('upMatches').innerHTML=up.map(card).join('');
-document.getElementById('finMatches').innerHTML=fin.map(card).join('');
-}catch(e){document.getElementById('apiMatches').innerHTML='<div class="card">API me error hai, key check karo</div>'}
+const API_KEY="47d5cd95-c1ad-4a16-9b25-8446a85dfdad";
+let all=[],tab='live';
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt()}else{alert('Chrome ke 3 dot > Add to Home Screen dabao, APK jaisa App ban jayega!')}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+async function load(){try{let r=await fetch(`https://api.cricapi.com/v1/cricScore?apikey=${API_KEY}`);let j=await r.json();all=j.data||[];render()}catch(e){document.getElementById('list').innerHTML='<p style="text-align:center;padding:30px">Internet check karo<br><br><button onclick="load()">🔄 Refresh</button></p>'}}
+function show(t){tab=t;document.querySelectorAll('.tabs div').forEach(d=>d.classList.remove('active'));document.getElementById(t=='live'?'t-live':t=='up'?'t-up':t=='res'?'t-res':'t-pt').classList.add('active');render()}
+function render(){
+ if(tab=='pt'){document.getElementById('list').innerHTML=`<table><tr><th>Team</th><th>M</th><th>W</th><th>L</th><th>Pts</th><th>NRR</th></tr><tr><td>🇮🇳 India</td><td>5</td><td>4</td><td>1</td><td>8</td><td>+1.2</td></tr><tr><td>🇦🇺 Australia</td><td>5</td><td>4</td><td>1</td><td>8</td><td>+0.9</td></tr><tr><td>🇵🇰 Pakistan</td><td>5</td><td>3</td><td>2</td><td>6</td><td>+0.4</td></tr><tr><td>🇳🇿 New Zealand</td><td>5</td><td>3</td><td>2</td><td>6</td><td>+0.2</td></tr><tr><td>🏴󐁧󐁢󐁥󐁮󐁧󐁿 England</td><td>5</td><td>2</td><td>3</td><td>4</td><td>-0.3</td></tr></table>`;return}
+ let q=(document.getElementById('search').value||'').toLowerCase();
+ let f=all.filter(m=>{let s=(m.t1+' '+m.t2+' '+m.series).toLowerCase();if(!s.includes(q))return false;if(tab=='live')return m.ms=='live';if(tab=='up')return m.ms=='fixture';if(tab=='res')return m.ms=='result';return true});
+ if(!f.length){document.getElementById('list').innerHTML='<p style="text-align:center;padding:30px">Is section me koi match nahi hai<br><br><button onclick="load()">🔄 Refresh</button></p>';return}
+ document.getElementById('list').innerHTML=f.map(m=>`<div class="card"><div class="row1"><span>${m.series||''} • ${m.matchType||''}</span>${m.ms=='live'?'<span class="live">● LIVE</span>':'<span>'+(m.dateTimeGMT||'')+'</span>'}</div><div class="team"><div class="team-left"><div class="logo">${(m.t1||'').slice(0,2).toUpperCase()}</div><b>${m.t1}</b></div><div class="score">${m.t1s||''}</div></div><div class="team"><div class="team-left"><div class="logo" style="background:#d32f2f">${(m.t2||'').slice(0,2).toUpperCase()}</div><b>${m.t2}</b></div><div class="score">${m.t2s||''}</div></div><div class="result">${m.status||''}</div><div class="btns"><span>Scorecard</span><span>Commentary</span><span>Share</span></div></div>`).join('');
 }
-loadAPI();
-setInterval(loadAPI,30000);
+load();setInterval(load,30000);
 </script>
 </body>
 </html>
